@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Search Results - LearnHub</title>
+    <!-- Insert Google tracking code here -->
+</head>
+
+<body>
+
+    <h1>Search Results</h1>
+
+    <p id="query"></p>
+    <div id="results"></div>
+
+    <script>
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const keyword = params.get("q") || "";
+
+        document.getElementById("query").textContent =
+            "You searched for: " + keyword;
+
+        const courses = [
+            "Python Programming",
+            "Web Analytics",
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Digital Marketing"
+        ];
+
+        const results = courses.filter(course =>
+            course.toLowerCase().includes(
+                keyword.toLowerCase()
+            )
+        );
+
+        const output =
+            document.getElementById("results");
+
+        if (results.length === 0) {
+            output.textContent = "No results found";
+        } else {
+            results.forEach(course => {
+                const p = document.createElement("p");
+                p.textContent = course;
+                output.appendChild(p);
+            });
+        }
+    </script>
+
+    <a href="index.html">Home</a>
+
+</body>
+</html>
